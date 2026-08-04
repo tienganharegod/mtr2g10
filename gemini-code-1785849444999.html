@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ms Lê Hằng English - Practice Test (Reading & Gap Filling)</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  :root {
+    --primary-pink: #FF80BF;
+    --primary-pink-dark: #FF52A3;
+    --pastel-bg: #FFF0F6;
+    --pastel-card: #FFFFFF;
+    --pastel-purple: #D8B4FE;
+    --pastel-green: #00D26A;
+    --pastel-red: #FF4757;
+    --pastel-yellow: #FDCB6E;
+    --text-color: #2D3436;
+    --border-radius: 18px;
+    --box-shadow-3d: 0 6px 0px rgba(0,0,0,0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* Dynamic Animated Gradient Background + Floating SVG Pattern */
+  body {
+    background: linear-gradient(-45deg, #FFB6C1, #FFC0CB, #E6E6FA, #FFF0F5, #FFD1DC);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    background-image: 
+      radial-gradient(circle, rgba(255,128,191,0.15) 20%, transparent 20%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'><text x='10' y='30' font-size='22'>🎵</text><text x='60' y='30' font-size='20'>🌿</text><text x='30' y='80' font-size='22'>🏡</text><text x='75' y='80' font-size='20'>🍃</text></svg>");
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Header Bar */
+  header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid #FFD1DC;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    z-index: 100;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .header-title h1 {
+    font-size: 1.2rem;
+    color: var(--primary-pink-dark);
+    font-weight: 900;
+  }
+
+  /* Exercise Tabs Switcher */
+  .passage-tabs {
+    display: flex;
+    gap: 6px;
+  }
+
+  .tab-btn {
+    background: #FFF0F6;
+    border: 2px solid var(--primary-pink);
+    color: var(--primary-pink-dark);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 0 var(--primary-pink);
+  }
+
+  .tab-btn:hover {
+    background: var(--primary-pink);
+    color: white;
+  }
+
+  .tab-btn.active {
+    background: var(--primary-pink-dark);
+    color: white;
+    border-color: var(--primary-pink-dark);
+    box-shadow: 0 2px 0 #D63384;
+  }
+
+  /* Timer Controls */
+  .timer-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFF;
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 3px solid var(--primary-pink);
+    box-shadow: var(--box-shadow-3d);
+  }
+
+  .timer-display {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--primary-pink-dark);
+    min-width: 65px;
+    text-align: center;
+  }
+
+  .btn-timer {
+    background: var(--primary-pink);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 0 var(--primary-pink-dark);
+  }
+
+  .btn-timer:hover { transform: translateY(-2px); }
+
+  /* Progress Bar */
+  .progress-container {
+    width: 20%;
+    background: #E9ECEF;
+    height: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #DEE2E6;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #FF80BF, #00D26A);
+    transition: width 0.4s ease;
+    border-radius: 10px;
+  }
+
+  /* Split View Container */
+  .main-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .pane {
+    flex: 1;
+    width: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    overflow-y: auto;
+    border: 3px solid #FFF;
+    box-shadow: 0 8px 24px rgba(149, 157, 165, 0.15);
+  }
+
+  .passage-content, .exercise-content {
+    display: none;
+  }
+
+  .passage-content.active, .exercise-content.active {
+    display: block;
+  }
+
+  .passage-title {
+    color: var(--primary-pink-dark);
+    font-size: 1.15rem;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 900;
+    border-bottom: 2px dashed var(--primary-pink);
+    padding-bottom: 8px;
+  }
+
+  .paragraph-box {
+    background: #FFF;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #FFE4E1;
+    line-height: 1.7;
+    font-size: 0.96rem;
+  }
+
+  .btn-translate {
+    background: #FFF3BF;
+    color: #D9480F;
+    border: 2px solid #FCC419;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    display: inline-block;
+  }
+
+  .translation-text {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #FFF9DB;
+    border-left: 4px solid #FCC419;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #495057;
+  }
+
+  /* Highlighting */
+  ::selection {
+    background: #D8B4FE;
+    color: #FFF;
+  }
+
+  .highlighted {
+    background-color: #D8B4FE !important;
+    color: white !important;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  /* Question Cards */
+  .question-card {
+    background: #FFF;
+    border-radius: 15px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 3px solid #F1F3F5;
+    box-shadow: var(--box-shadow-3d);
+  }
+
+  .question-text {
+    font-weight: 800;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #2D3436;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .option-btn {
+    background: #F8F9FA;
+    border: 2px solid #E9ECEF;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-align: left;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 3px 0 #DEE2E6;
+    font-size: 0.92rem;
+  }
+
+  .option-btn:hover {
+    background: #FFF0F6;
+    border-color: var(--primary-pink);
+  }
+
+  .option-btn.correct {
+    background: var(--pastel-green) !important;
+    color: white !important;
+    border-color: #00B050 !important;
+    box-shadow: 0 3px 0 #00B050 !important;
+  }
+
+  .option-btn.wrong {
+    background: var(--pastel-red) !important;
+    color: white !important;
+    border-color: #D63031 !important;
+    box-shadow: 0 3px 0 #D63031 !important;
+    animation: shake 0.4s;
+  }
+
+  /* 4-Step Detailed Explanation Box */
+  .explanation-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px;
+    background: #F0FDF4;
+    border: 2px solid #86EFAC;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .exp-step {
+    margin-bottom: 8px;
+  }
+
+  .exp-step:last-child {
+    margin-bottom: 0;
+  }
+
+  .exp-step strong {
+    color: #15803D;
+    font-weight: 800;
+  }
+
+  .locate-btn {
+    background: #E0E7FF;
+    border: 1px solid #818CF8;
+    color: #4338CA;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.78rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .glossary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .glossary-table th, .glossary-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #F1F3F5;
+    font-size: 0.85rem;
+  }
+
+  .glossary-table th {
+    background: var(--primary-pink);
+    color: white;
+    font-weight: 800;
+  }
+
+  .submit-container { text-align: center; margin: 20px 0; }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #00D26A, #00B050);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #008037;
+    transition: all 0.2s;
+  }
+
+  .btn-submit:hover { transform: translateY(-2px); }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    border: 5px solid var(--primary-pink);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .target-highlight { animation: flashHighlight 2s ease; }
+
+  @keyframes flashHighlight {
+    0%, 100% { background: transparent; }
+    50% { background: #FDE047; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="header-title">
+      <h1>Ms Lê Hằng English</h1>
+    </div>
+    <div class="passage-tabs">
+      <button class="tab-btn active" onclick="switchPassage(1)">Bài 1: Music & Emotion 🎵</button>
+      <button class="tab-btn" onclick="switchPassage(2)">Bài 2: Urban Gardening 🌿</button>
+      <button class="tab-btn" onclick="switchPassage(3)">Bài 3: Music's Power 🎧</button>
+      <button class="tab-btn" onclick="switchPassage(4)">Bài 4: Family Home 🏡</button>
+      <button class="tab-btn" onclick="switchPassage(5)">Bài 5: Community & Eco 🍃</button>
+    </div>
+  </div>
+
+  <div class="timer-container">
+    <span class="timer-display" id="timerDisplay">20:00</span>
+    <button class="btn-timer" id="timerToggleBtn" onclick="toggleTimer()">BẮT ĐẦU</button>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+</header>
+
+<div class="main-container">
+  <!-- LEFT PANE -->
+  <div class="pane" id="leftPane">
+    
+    <!-- PASSAGE 1: MUSIC AND EMOTION -->
+    <div class="passage-content active" id="passage1">
+      <h2 class="passage-title">READING PASSAGE 1: MUSIC AND ITS IMPACT ON HUMAN EMOTION</h2>
+      <div class="paragraph-box" id="p_p1">
+        <span id="s_p1_1">Music is a universal language that has the ability to transcend cultural and linguistic boundaries.</span>
+        <span id="s_p1_2">From classical symphonies to modern pop songs, music has a profound impact on human emotions.</span>
+        <span id="s_p1_3">It can <u>evoke</u> feelings of joy, sadness, excitement, or even nostalgia.</span>
+        <span id="s_p1_4">Research shows that listening to music can stimulate brain activity, improve memory, and even help with emotional healing.</span>
+        <span id="s_p1_5">People use music as a way to express their emotions and connect with others.</span>
+        <br><br>
+        <span id="s_p1_6">In today's digital age, music is more accessible than ever before.</span>
+        <span id="s_p1_7">Online platforms such as YouTube and streaming services like Spotify have revolutionized how we listen to and discover music.</span>
+        <span id="s_p1_8">However, some argue that this easy access to music has led to a decline in <u>appreciation</u> for traditional music and local genres.</span>
+        <span id="s_p1_9">While mainstream music is widely consumed, many smaller and more culturally significant musical traditions are at risk of being overlooked or forgotten.</span>
+        <br><br>
+        <span id="s_p1_10">Despite the challenges, music continues to be a vital part of our lives.</span>
+        <span id="s_p1_11"><u>It</u> brings people together, whether through concerts, social media, or shared experiences in everyday life.</span>
+        <span id="s_p1_12">As technology continues to evolve, music will undoubtedly play an even more central role in shaping our society's culture and identity.</span>
+        
+        <div>
+          <button class="btn-translate" onclick="toggleTranslation('t_p1')">Mở dịch toàn bài 🌟</button>
+          <div class="translation-text" id="t_p1">Âm nhạc là một ngôn ngữ toàn cầu có khả năng vượt qua các ranh giới văn hóa và ngôn ngữ. Từ những bản giao hưởng cổ điển đến những bài hát pop hiện đại, âm nhạc có tác động sâu sắc đến cảm xúc con người. Nó có thể gợi lên cảm giác vui vẻ, buồn bã, hào hứng hoặc thậm chí là hoài niệm. Nghiên cứu cho thấy nghe nhạc có thể kích thích hoạt động của não bộ, cải thiện trí nhớ và thậm chí giúp chữa lành cảm xúc. Mọi người sử dụng âm nhạc như một cách để bày tỏ cảm xúc và kết nối với những người khác.<br><br>Trong thời đại kỹ thuật số ngày nay, âm nhạc dễ tiếp cận hơn bao giờ hết. Các nền tảng trực tuyến như YouTube và các dịch vụ phát trực tuyến như Spotify đã cách mạng hóa cách chúng ta nghe và khám phá âm nhạc. Tuy nhiên, một số người cho rằng việc tiếp cận âm nhạc quá dễ dàng này đã dẫn đến sự sụt giảm sự trân trọng đối với âm nhạc truyền thống và các thể loại địa phương. Trong khi âm nhạc thịnh hành được tiêu thụ rộng rãi, nhiều truyền thống âm nhạc nhỏ hơn và có ý nghĩa văn hóa quan trọng hơn đang có nguy cơ bị bỏ qua hoặc lãng quên.<br><br>Bất chấp những thách thức, âm nhạc tiếp tục là một phần thiết yếu trong cuộc sống của chúng ta. Nó kết nối mọi người lại với nhau, dù thông qua các buổi hòa nhạc, mạng xã hội hay những trải nghiệm chia sẻ trong cuộc sống hàng ngày. Khi công nghệ tiếp tục phát triển, âm nhạc chắc chắn sẽ đóng một vai trò trung tâm hơn nữa trong việc định hình văn hóa và bản sắc xã hội của chúng ta.</div>
+        </div>
+      </div>
+
+      <h3 class="passage-title" style="font-size: 1rem; margin-top: 20px;">📖 Glossary (Bảng từ vựng Part 1)</h3>
+      <table class="glossary-table">
+        <thead>
+          <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Transcend</td><td>v</td><td>Vượt qua (ranh giới)</td></tr>
+          <tr><td>Evoke</td><td>v</td><td>Gợi lên (cảm xúc)</td></tr>
+          <tr><td>Appreciation</td><td>n</td><td>Sự trân trọng, đánh giá cao (= respect)</td></tr>
+          <tr><td>Revolutionize</td><td>v</td><td>Cách mạng hóa</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PASSAGE 2: URBAN GARDENING -->
+    <div class="passage-content" id="passage2">
+      <h2 class="passage-title">READING PASSAGE 2: THE IMPACT OF URBAN GARDENING ON CITY LIFE</h2>
+      <div class="paragraph-box" id="p_p2">
+        <span id="s_p2_1">Urban gardening has become a growing trend in cities worldwide, as more people turn their balconies, rooftops, and small land patches into productive green spaces.</span>
+        <span id="s_p2_2">This movement offers numerous benefits, both for the environment and the well-being of city dwellers.</span>
+        <br><br>
+        <span id="s_p2_3">One of the most significant <u>advantages</u> is that urban gardens help reduce the carbon footprint by minimizing the need for transporting food from rural areas to cities.</span>
+        <span id="s_p2_4">These gardens also contribute to cleaner air by absorbing pollutants, which is particularly important in densely populated urban areas.</span>
+        <span id="s_p2_5">Additionally, urban gardens provide a peaceful retreat from the noise and stress of city life, offering mental health benefits and promoting relaxation.</span>
+        <span id="s_p2_6">Many people find growing food to be a rewarding and <u>therapeutic</u> activity, fostering a deep connection to nature.</span>
+        <br><br>
+        <span id="s_p2_7">Urban gardening also fosters a sense of community.</span>
+        <span id="s_p2_8">Many neighborhoods now have shared gardens where neighbors can collaborate, share produce, and build stronger social connections.</span>
+        <span id="s_p2_9">This communal activity can turn isolated urban spaces into thriving, supportive communities, where residents work together toward common goals.</span>
+        <br><br>
+        <span id="s_p2_10">In conclusion, urban gardening is more than just an environmentally friendly practice; <u>it's</u> a powerful tool for social change that helps create healthier, more connected, and sustainable cities.</span>
+        
+        <div>
+          <button class="btn-translate" onclick="toggleTranslation('t_p2')">Mở dịch toàn bài 🌟</button>
+          <div class="translation-text" id="t_p2">Làm vườn đô thị đã trở thành một xu hướng phát triển ở các thành phố trên toàn thế giới, khi ngày càng có nhiều người biến ban công, mái nhà và những mảnh đất nhỏ thành những không gian xanh năng suất. Phong trào này mang lại vô số lợi ích, cả cho môi trường và sức khỏe của cư dân thành phố.<br><br>Một trong những lợi thế quan trọng nhất là các khu vườn đô thị giúp giảm lượng khí thải carbon bằng cách giảm thiểu nhu cầu vận chuyển thực phẩm từ nông thôn đến thành phố. Những khu vườn này cũng góp phần làm cho không khí sạch hơn bằng cách hấp thụ các chất ô nhiễm, điều này đặc biệt quan trọng ở các khu vực đô thị đông dân cư. Ngoài ra, các khu vườn đô thị mang lại một nơi trú ẩn yên bình khỏi tiếng ồn và sự căng thẳng của cuộc sống thành phố, mang lại lợi ích cho sức khỏe tinh thần và thúc đẩy sự thư giãn. Nhiều người thấy việc trồng thực phẩm là một hoạt động bổ ích và có tính chữa lành (thư thái), nuôi dưỡng mối kết nối sâu sắc với thiên nhiên.<br><br>Làm vườn đô thị cũng nuôi dưỡng tinh thần cộng đồng. Nhiều khu xóm hiện nay có những khu vườn chung, nơi hàng xóm có thể hợp tác, chia sẻ nông sản và xây dựng các mối quan hệ xã hội mạnh mẽ hơn. Hoạt động chung này có thể biến các không gian đô thị cô lập thành các cộng đồng phát triển, hỗ trợ lẫn nhau, nơi cư dân cùng nhau làm việc hướng tới các mục tiêu chung.<br><br>Tóm lại, làm vườn đô thị không chỉ là một hoạt động thân thiện với môi trường; đó là một công cụ mạnh mẽ cho sự thay đổi xã hội giúp tạo ra các thành phố khỏe mạnh hơn, kết nối hơn và bền vững hơn.</div>
+        </div>
+      </div>
+
+      <h3 class="passage-title" style="font-size: 1rem; margin-top: 20px;">📖 Glossary (Bảng từ vựng Part 2)</h3>
+      <table class="glossary-table">
+        <thead>
+          <tr><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Advantages</td><td>n</td><td>Lợi thế, ưu điểm (Opp: drawbacks)</td></tr>
+          <tr><td>Therapeutic</td><td>adj</td><td>Có tính chữa lành, êm dịu (= calming)</td></tr>
+          <tr><td>Communal</td><td>adj</td><td>Thuộc về cộng đồng/chung</td></tr>
+          <tr><td>Sustainable</td><td>adj</td><td>Bền vững</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PASSAGE 3: MUSIC'S POWER AND PRESENCE -->
+    <div class="passage-content" id="passage3">
+      <h2 class="passage-title">GAP FILLING 1: MUSIC'S POWER AND PRESENCE</h2>
+      <div class="paragraph-box" id="p_p3">
+        <span id="s_p3_1">Music is a universal language. It has influenced not only individual emotions but also entire societies.</span>
+        <span id="s_p3_2">Many people who <strong>(1) _______</strong> know that it can uplift one's spirits and bring people together.</span>
+        <span id="s_p3_3">It can be a source of comfort, as it is often played during celebrations or difficult times.</span>
+        <span id="s_p3_4">The songs <strong>(2) _______</strong> in the past still inspire many today.</span>
+        <span id="s_p3_5">For example, the music that is played in public places, such as parks or shopping malls, creates a specific atmosphere.</span>
+        <span id="s_p3_6"><strong>(3) _______</strong>; people who enjoy music often share their favorite songs with friends, which strengthens their relationships.</span>
+        <br><br>
+        <span id="s_p3_7">In recent years, technology has made music more accessible.</span>
+        <span id="s_p3_8">Streaming services allow listeners to access their favorite songs at any time.</span>
+        <span id="s_p3_9">This convenience is great, <strong>(4) _______</strong> some local music traditions are at risk of being forgotten.</span>
+        <span id="s_p3_10">Despite this, traditional music from different cultures continues <strong>(5) _______</strong> and preserved, <strong>(6) _______</strong>.</span>
+        <div>
+          <button class="btn-translate" onclick="toggleTranslation('t_p3')">Mở dịch toàn bài 🌟</button>
+          <div class="translation-text" id="t_p3">Âm nhạc là một ngôn ngữ toàn cầu. Nó không chỉ ảnh hưởng đến cảm xúc cá nhân mà còn toàn bộ xã hội. Nhiều người nghe nhạc thường xuyên biết rằng nó có thể nâng cao tinh thần và mang mọi người lại gần nhau. Trong những năm gần đây, công nghệ đã làm cho âm nhạc trở nên dễ tiếp cận hơn. Các dịch vụ phát trực tuyến cho phép người nghe truy cập các bài hát yêu thích của họ bất cứ lúc nào. Sự tiện lợi này rất tuyệt vời, nhưng nó có thể ảnh hưởng đến sự đa dạng âm nhạc...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSAGE 4: FAMILY HOME & MEMORIES -->
+    <div class="passage-content" id="passage4">
+      <h2 class="passage-title">GAP FILLING 2: FAMILY HOME & MEMORIES</h2>
+      <div class="paragraph-box" id="p_p4">
+        <span id="s_p4_1"><strong>(1) _______</strong>; it is a sanctuary where love blooms and cherished memories are created.</span>
+        <span id="s_p4_2">Having lived in our family house for over two decades, <strong>(2) _______</strong>.</span>
+        <span id="s_p4_3">The living room, <strong>(3) _______</strong>, serves as the heart of our home where we gather to share stories and laughter.</span>
+        <span id="s_p4_4">Not only does this space provide comfort and warmth, <strong>(4) _______</strong> as well as the essence of our family's journey together.</span>
+        <span id="s_p4_5">The garden, carefully tended by my mother, brings natural beauty and tranquility to our sanctuary, creating a peaceful retreat from the outside world.</span>
+        <span id="s_p4_6">While some people view their homes merely as places to rest, <strong>(5) _______</strong> a place of comfort and joy.</span>
+        <span id="s_p4_7">The kitchen, being the place where delicious meals are prepared with love, fills our home with enticing aromas and brings us together for meaningful conversations.</span>
+        <span id="s_p4_8">Walking through each room, <strong>(6) _______</strong> and shared experiences that have made this house truly special.</span>
+        <span id="s_p4_9">Our home, standing proudly in its quiet neighborhood, continues to be the foundation of our family's happiness and growth.</span>
+        <div>
+          <button class="btn-translate" onclick="toggleTranslation('t_p4')">Mở dịch toàn bài 🌟</button>
+          <div class="translation-text" id="t_p4">Ngôi nhà đã cũ, nhưng nó mang lại cảm giác rất an toàn; đó là một nơi ẩn nấp nơi tình yêu nở hoa và những kỷ niệm êm đềm được tạo ra. Đã sống trong ngôi nhà của gia đình hơn hai thập kỷ, cha mẹ tôi đã mua bất động sản này vào năm 2002. Phòng khách, nơi chị tôi chơi nhạc lớn mỗi cuối tuần, đóng vai trò là trái tim của ngôi nhà chúng tôi...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSAGE 5: LEAFLETS -->
+    <div class="passage-content" id="passage5">
+      <h2 class="passage-title">GAP FILLING 3 & 4: COMMUNITY & ENVIRONMENT LEAFLETS</h2>
+      
+      <div class="paragraph-box" id="p_p5_1">
+        <h3 style="color: var(--primary-pink-dark); margin-bottom: 8px;">Passage 3: Community Project Benefits</h3>
+        <span id="s_p5_1_1">Taking part in local initiatives is a truly great way to improve your neighborhood.</span>
+        <span id="s_p5_1_2">When residents work together, the positive impact extends far <strong>(1) _______</strong> the park boundaries.</span>
+        <span id="s_p5_1_3">We plan many activities, such as starting a community garden and organizing recycling days.</span>
+        <span id="s_p5_1_4">These efforts help <strong>(2) _______</strong> a strong sense of pride among neighbors.</span>
+        <span id="s_p5_1_5">For example, the new playground looks wonderful, <strong>(3) _______</strong> it quickly became a favorite spot for many families.</span>
+        <span id="s_p5_1_6">Seeing the final results of hard work is a very <strong>(4) _______</strong> experience for everyone involved.</span>
+        <span id="s_p5_1_7">We encourage everyone to offer their time; your <strong>(5) _______</strong> is vital for creating a healthier, happier town for all.</span>
+      </div>
+
+      <div class="paragraph-box" id="p_p5_2">
+        <h3 style="color: var(--primary-pink-dark); margin-bottom: 8px;">Passage 4: Environment Conservation</h3>
+        <span id="s_p5_2_1">Protecting the environment is a job for everyone.</span>
+        <span id="s_p5_2_2">Recycling is one of the easiest ways we can help our planet.</span>
+        <span id="s_p5_2_3">Every time we throw old items <strong>(1) _______</strong> the recycling bin, we save energy and natural materials.</span>
+        <span id="s_p5_2_4">We should also try to <strong>(2) _______</strong> the amount of plastic we use every day.</span>
+        <span id="s_p5_2_5">Using less plastic is good for the ocean, <strong>(3) _______</strong> it protects the animals that live there.</span>
+        <span id="s_p5_2_6">Seeing the positive results of these small actions is a very <strong>(4) _______</strong> feeling for many people.</span>
+        <span id="s_p5_2_7">If we all remember this, the <strong>(5) _______</strong> of waste in our town will decrease quickly, making the world a cleaner place for the future.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANE -->
+  <div class="pane" id="rightPane">
+    
+    <!-- EXERCISE PART 1 -->
+    <div class="exercise-content active" id="exercise1">
+      <h2 class="passage-title">✏️ BÀI TẬP: READ 1 (MUSIC & EMOTION)</h2>
+
+      <!-- Q1 -->
+      <div class="question-card" id="qCard_p1_1">
+        <div class="question-text">Question 1: What is the main idea the author conveys about music in the paragraph?</div>
+        <div class="options-grid" id="q_p1_1_options">
+          <button class="option-btn" onclick="checkMCQ('p1_1', this, false)">A. The best way to listen to music today is through streaming services like Spotify and YouTube.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_1', this, true)">B. Music is a powerful, universal force that deeply affects human emotions and brain activity, though its appreciation faces challenges in the digital age.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_1', this, false)">C. Traditional and local musical genres are at a high risk of being completely forgotten due to the popularity of modern pop songs.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_1', this, false)">D. Technology has primarily hurt the music industry by making it too easy to access songs, reducing their cultural importance.</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Ý chính mà tác giả truyền tải về âm nhạc trong bài là gì?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. Cách tốt nhất để nghe nhạc ngày nay là qua Spotify/YouTube (Quá hẹp).</li>
+              <li>B. Âm nhạc là sức mạnh toàn cầu tác động sâu sắc đến cảm xúc và não bộ con người, dù sự trân trọng âm nhạc đối mặt thử thách trong thời đại kỹ thuật số (Bao quát toàn bài).</li>
+              <li>C. Nhạc truyền thống có nguy cơ bị quên hoàn toàn vì nhạc pop (Chỉ là 1 ý nhỏ).</li>
+              <li>D. Công nghệ làm hại ngành âm nhạc (Quá tiêu cực, không đúng tinh thần bài).</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> Đáp án B tổng hợp trọn vẹn cả 3 đoạn: sức mạnh cảm xúc của âm nhạc (Đoạn 1), thử thách thời kỹ thuật số (Đoạn 2) và vai trò tiếp diễn của nó (Đoạn 3).</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A, C chỉ nêu chi tiết phụ; D sai lệch nhận định về công nghệ. <br><button class="locate-btn" onclick="scrollToElement('s_p1_1')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="qCard_p1_2">
+        <div class="question-text">Question 2: The word "evoke" in paragraph 1 is OPPOSITE in meaning to ______.</div>
+        <div class="options-grid" id="q_p1_2_options">
+          <button class="option-btn" onclick="checkMCQ('p1_2', this, true)">A. Suppress</button>
+          <button class="option-btn" onclick="checkMCQ('p1_2', this, false)">B. Inspire</button>
+          <button class="option-btn" onclick="checkMCQ('p1_2', this, false)">C. Express</button>
+          <button class="option-btn" onclick="checkMCQ('p1_2', this, false)">D. Reflect</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "evoke" (gợi lên) ở đoạn 1 TRÁI NGHĨA với từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. Suppress (v): kìm hãm, đè nén (trái nghĩa với evoke).</li>
+              <li>B. Inspire (v): truyền cảm hứng (gần nghĩa).</li>
+              <li>C. Express (v): bày tỏ.</li>
+              <li>D. Reflect (v): phản ánh.</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> "Evoke" là khơi gợi, khơi dậy cảm xúc; trái nghĩa hoàn toàn là "Suppress" (kìm hãm, triệt hạ cảm xúc).</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> B, C, D không mang ý nghĩa đối lập với việc khơi gợi cảm xúc. <br><button class="locate-btn" onclick="scrollToElement('s_p1_3')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="qCard_p1_3">
+        <div class="question-text">Question 3: The word "appreciation" in paragraph 2 could be best replaced by ______.</div>
+        <div class="options-grid" id="q_p1_3_options">
+          <button class="option-btn" onclick="checkMCQ('p1_3', this, false)">A. awareness</button>
+          <button class="option-btn" onclick="checkMCQ('p1_3', this, true)">B. Respect</button>
+          <button class="option-btn" onclick="checkMCQ('p1_3', this, false)">C. Understanding</button>
+          <button class="option-btn" onclick="checkMCQ('p1_3', this, false)">D. Indifference</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "appreciation" (sự trân trọng) ở đoạn 2 có thể thay thế tốt nhất bằng từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. awareness (n): nhận thức.</li>
+              <li>B. Respect (n): sự tôn trọng, trân trọng (= appreciation).</li>
+              <li>C. Understanding (n): sự thấu hiểu.</li>
+              <li>D. Indifference (n): sự thờ ơ.</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> Trong ngữ cảnh đánh giá thưởng thức âm nhạc truyền thống, "appreciation" mang nghĩa sự trân trọng, đồng nghĩa với "Respect".</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A & C không diễn tả đầy đủ thái độ trân trọng; D (thờ ơ) ngược nghĩa. <br><button class="locate-btn" onclick="scrollToElement('s_p1_8')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="qCard_p1_4">
+        <div class="question-text">Question 4: Which of the following is NOT mentioned in the passage?</div>
+        <div class="options-grid" id="q_p1_4_options">
+          <button class="option-btn" onclick="checkMCQ('p1_4', this, true)">A. Traditional music and local genres are becoming more popular due to digital platforms.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_4', this, false)">B. Music has the ability to connect people emotionally and socially.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_4', this, false)">C. Music can improve memory and brain function.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_4', this, false)">D. Music continues to play a central role in shaping culture and identity.</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Điều nào sau đây KHÔNG ĐƯỢC ĐỀ CẬP trong đoạn văn?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. Nhạc truyền thống đang trở nên phổ biến hơn nhờ nền tảng số (KHÔNG ĐƯỢC ĐỀ CẬP - thực tế bài nói nó đang bị giảm sút/lãng quên).</li>
+              <li>B. Âm nhạc có khả năng kết nối con người (Có ở đoạn 1 & 3).</li>
+              <li>C. Âm nhạc cải thiện trí nhớ và não bộ (Có ở đoạn 1).</li>
+              <li>D. Âm nhạc tiếp tục đóng vai trò trung tâm định hình văn hóa (Có ở đoạn 3).</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Bài đọc viết "decline in appreciation for traditional music... at risk of being overlooked or forgotten", mâu thuẫn hoàn toàn với khẳng định A "becoming more popular".</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D không chọn?</strong> B, C, D đều có trích dẫn trực tiếp trong bài. <br><button class="locate-btn" onclick="scrollToElement('s_p1_8')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="qCard_p1_5">
+        <div class="question-text">Question 5: The word "It" in paragraph 3 refers to ______.</div>
+        <div class="options-grid" id="q_p1_5_options">
+          <button class="option-btn" onclick="checkMCQ('p1_5', this, false)">A. Technology</button>
+          <button class="option-btn" onclick="checkMCQ('p1_5', this, false)">B. Social media</button>
+          <button class="option-btn" onclick="checkMCQ('p1_5', this, true)">C. Music</button>
+          <button class="option-btn" onclick="checkMCQ('p1_5', this, false)">D. Human emotions</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "It" ở đoạn 3 quy chiếu đến từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> Xét câu: "Despite the challenges, <u>music</u> continues to be a vital part of our lives. <strong>It</strong> brings people together..."</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> "It" thay thế cho danh từ "music" đứng ở câu liền trước.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Technology, Social media, Human emotions không phải là chủ ngữ của hành động kết nối con người ở câu này. <br><button class="locate-btn" onclick="scrollToElement('s_p1_11')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="qCard_p1_6">
+        <div class="question-text">Question 6: Which of the following is TRUE according to the passage?</div>
+        <div class="options-grid" id="q_p1_6_options">
+          <button class="option-btn" onclick="checkMCQ('p1_6', this, true)">A. Music is an important emotional tool that helps people express their feelings and bond with others.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_6', this, false)">B. Mainstream music is being replaced by smaller, culturally significant genres in today's society.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_6', this, false)">C. Music continues to play a central role in shaping society's culture and identity in the digital age.</button>
+          <button class="option-btn" onclick="checkMCQ('p1_6', this, false)">D. The rise of streaming services has decreased people's interest in listening to traditional music.</button>
+        </div>
+        <div class="explanation-box" id="exp_p1_6">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Phát biểu nào sau đây ĐÚNG theo đoạn văn?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. Âm nhạc là công cụ cảm xúc quan trọng giúp con người bộc lộ cảm xúc và gắn kết với người khác (ĐÚNG theo đoạn 1).</li>
+              <li>B. Nhạc thịnh hành đang bị thay thế bởi nhạc truyền thống (Sai, ngược lại).</li>
+              <li>C. Âm nhạc tiếp tục đóng vai trò... (Bài viết ở thì tương lai "will play").</li>
+              <li>D. Sự trỗi dậy của dịch vụ streaming làm giảm sự quan tâm... (Bài viết nói "some argue that...", chỉ là quan điểm của một số người).</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Trích dẫn đoạn 1: "People use music as a way to express their emotions and connect with others."</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> B sai thực tế bài đọc; C sai thì (will play); D diễn đạt quá tuyệt đối so với "some argue". <br><button class="locate-btn" onclick="scrollToElement('s_p1_5')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-card" id="qCard_p1_7">
+        <div class="question-text">Question 7: In which paragraph does the writer mention a potential negative impact of easy access to music via streaming services?</div>
+        <div class="options-grid" id="q_p1_7_options">
+          <button class="option-btn" onclick="checkMCQ('p1_7', this, true)">A. Paragraph 2</button>
+          <button class="option-btn" onclick="checkMCQ('p1_7', this, false)">B. Paragraph 3</button>
+          <button class="option-btn" onclick="checkMCQ('p1_7', this, false)">C. Paragraph 1</button>
+          <button class="option-btn" onclick="checkMCQ('p1_7', this, false)">D. None of the paragraphs</button>
+        </div>
+        <div class="explanation-box" id="exp_1_7">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Ở đoạn văn nào tác giả đề cập đến tác động tiêu cực tiềm ẩn của việc tiếp cận âm nhạc quá dễ dàng qua dịch vụ phát trực tuyến?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong>
+            <ul>
+              <li>A. Paragraph 2: Đoạn 2 nêu "easy access to music has led to a decline in appreciation for traditional music...".</li>
+              <li>B. Paragraph 3.</li>
+              <li>C. Paragraph 1.</li>
+            </ul>
+          </div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Tác động tiêu cực (decline in appreciation for traditional music) nằm chính xác ở Đoạn 2.</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> Đoạn 1 nói lợi ích cảm xúc; Đoạn 3 nói sự kết nối xã hội. <br><button class="locate-btn" onclick="scrollToElement('s_p1_8')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCISE PART 2 -->
+    <div class="exercise-content" id="exercise2">
+      <h2 class="passage-title">✏️ BÀI TẬP: READ 2 (URBAN GARDENING)</h2>
+
+      <!-- Q1 -->
+      <div class="question-card" id="qCard_p2_1">
+        <div class="question-text">Question 1: What is the main idea the author conveys about urban gardening in the text?</div>
+        <div class="options-grid" id="q_p2_1_options">
+          <button class="option-btn" onclick="checkMCQ('p2_1', this, false)">A. Urban gardening is primarily an environmentally friendly practice focused on reducing the carbon footprint by growing food locally.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_1', this, true)">B. Urban gardening is a growing trend that offers multiple benefits, serving as a tool for creating healthier cities, stronger communities, and improving individual well-being.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_1', this, false)">C. The most important reason for urban gardening is the opportunity for neighbors to collaborate and share produce to build social connections.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_1', this, false)">D. Urban gardening is a difficult activity, but it provides a peaceful and therapeutic retreat from the noise and stress of city life.</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Ý chính mà tác giả truyền tải về làm vườn đô thị trong đoạn văn là gì?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> B bao quát đầy đủ nhất các lợi ích: môi trường (healthier cities), cộng đồng (stronger communities) và sức khỏe cá nhân (individual well-being).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> B tổng hợp toàn bộ nội dung của 3 đoạn chính trong bài.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A, C, D chỉ nhắc đến một khía cạnh đơn lẻ trong bài. <br><button class="locate-btn" onclick="scrollToElement('s_p2_2')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="qCard_p2_2">
+        <div class="question-text">Question 2: The word "advantages" in paragraph 2 is OPPOSITE in meaning to ______.</div>
+        <div class="options-grid" id="q_p2_2_options">
+          <button class="option-btn" onclick="checkMCQ('p2_2', this, false)">A. Benefits</button>
+          <button class="option-btn" onclick="checkMCQ('p2_2', this, true)">B. Drawbacks</button>
+          <button class="option-btn" onclick="checkMCQ('p2_2', this, false)">C. Enhancements</button>
+          <button class="option-btn" onclick="checkMCQ('p2_2', this, false)">D. Improvements</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "advantages" (lợi thế) ở đoạn 2 TRÁI NGHĨA với từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> Advantages nghĩa là ưu điểm/lợi thế; trái nghĩa là Drawbacks (nhược điểm/bất lợi).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> Drawbacks = nhược điểm, bất lợi.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> Benefits, Enhancements, Improvements đều là từ đồng nghĩa chỉ lợi ích/sự cải thiện. <br><button class="locate-btn" onclick="scrollToElement('s_p2_3')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="qCard_p2_3">
+        <div class="question-text">Question 3: The word "therapeutic" in paragraph 2 could be best replaced by ______.</div>
+        <div class="options-grid" id="q_p2_3_options">
+          <button class="option-btn" onclick="checkMCQ('p2_3', this, false)">A. Exhausting</button>
+          <button class="option-btn" onclick="checkMCQ('p2_3', this, false)">B. Challenging</button>
+          <button class="option-btn" onclick="checkMCQ('p2_3', this, true)">C. Calming</button>
+          <button class="option-btn" onclick="checkMCQ('p2_3', this, false)">D. Expensive</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "therapeutic" (có tính chữa lành/thư giãn) ở đoạn 2 thay thế tốt nhất bằng từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> "Therapeutic" gắn liền với cảm giác thư thái, giải tỏa căng thẳng (= Calming).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> Calming = êm dịu, làm dịu đi căng thẳng.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Exhausting (kiệt sức), Challenging (thách thức), Expensive (đắt đỏ) không mang nghĩa chữa lành thư thái. <br><button class="locate-btn" onclick="scrollToElement('s_p2_6')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="qCard_p2_4">
+        <div class="question-text">Question 4: Which of the following is NOT mentioned in the passage?</div>
+        <div class="options-grid" id="q_p2_4_options">
+          <button class="option-btn" onclick="checkMCQ('p2_4', this, true)">A. Urban gardening encourages individuals to grow food for commercial purposes.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_4', this, false)">B. Urban gardens provide a peaceful retreat and mental health benefits.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_4', this, false)">C. Urban gardens help reduce the carbon footprint by cutting down the need for transporting food.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_4', this, false)">D. Urban gardening fosters a sense of community and social connections.</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Điều nào sau đây KHÔNG ĐƯỢC ĐỀ CẬP trong đoạn văn?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> A nói trồng vì mục đích thương mại ("commercial purposes") - điều này KHÔNG ĐƯỢC ĐỀ CẬP trong bài.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Bài đọc chỉ nói trồng thực phẩm cho bản thân/chia sẻ cộng đồng chứ không đề cập bán buôn thương mại.</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D không chọn?</strong> B, C, D đều có trích dẫn xuất hiện trong bài. <br><button class="locate-btn" onclick="scrollToElement('p_p2')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="qCard_p2_5">
+        <div class="question-text">Question 5: The word "it's" in paragraph 4 refers to ______.</div>
+        <div class="options-grid" id="q_p2_5_options">
+          <button class="option-btn" onclick="checkMCQ('p2_5', this, false)">A. Social change</button>
+          <button class="option-btn" onclick="checkMCQ('p2_5', this, true)">B. Urban gardening</button>
+          <button class="option-btn" onclick="checkMCQ('p2_5', this, false)">C. The environment</button>
+          <button class="option-btn" onclick="checkMCQ('p2_5', this, false)">D. City life</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Từ "it's" ở đoạn 4 thay thế cho từ nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> "In conclusion, <u>urban gardening</u> is more than just...; <strong>it's</strong> a powerful tool..." -> it's = Urban gardening.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> "It's" đại diện cho chủ ngữ "Urban gardening" ở đầu câu.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A, C, D không phải chủ thể được nhấn mạnh là "powerful tool". <br><button class="locate-btn" onclick="scrollToElement('s_p2_10')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="qCard_p2_6">
+        <div class="question-text">Question 6: Which of the following is TRUE according to the passage?</div>
+        <div class="options-grid" id="q_p2_6_options">
+          <button class="option-btn" onclick="checkMCQ('p2_6', this, false)">A. Urban gardening is only beneficial for the environment, not for people's well-being.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_6', this, false)">B. Urban gardening leads to increased isolation in urban areas.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_6', this, true)">C. Urban gardens can improve air quality by absorbing pollutants.</button>
+          <button class="option-btn" onclick="checkMCQ('p2_6', this, false)">D. People grow food in urban gardens primarily for commercial purposes.</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_6">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Phát biểu nào sau đây ĐÚNG theo đoạn văn?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> C đúng theo trích dẫn: "These gardens also contribute to cleaner air by absorbing pollutants".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> Trùng khớp 100% với dẫn chứng đoạn 2.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> A sai vì nó có lợi cho cả con người; B sai vì nó tăng gắn kết cộng đồng; D sai vì không phải mục đích thương mại. <br><button class="locate-btn" onclick="scrollToElement('s_p2_4')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-card" id="qCard_p2_7">
+        <div class="question-text">Question 7: In which paragraph does the writer mention how urban gardening helps the environment?</div>
+        <div class="options-grid" id="q_p2_7_options">
+          <button class="option-btn" onclick="checkMCQ('p2_7', this, true)">A. Paragraph 2</button>
+          <button class="option-btn" onclick="checkMCQ('p2_7', this, false)">B. Paragraph 4</button>
+          <button class="option-btn" onclick="checkMCQ('p2_7', this, false)">C. Paragraph 1</button>
+          <button class="option-btn" onclick="checkMCQ('p2_7', this, false)">D. Paragraph 3</button>
+        </div>
+        <div class="explanation-box" id="exp_p2_7">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Ở đoạn nào tác giả đề cập đến việc làm vườn đô thị giúp ích cho môi trường như thế nào?</div>
+          <div class="exp-step"><strong>2. Phân tích các đáp án:</strong> Đoạn 2 giải thích việc giảm carbon footprint và làm sạch không khí bằng cách hấp thụ chất ô nhiễm.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Nằm ở Đoạn 2 ("One of the most significant advantages... reduce carbon footprint... absorbing pollutants").</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> Đoạn 1 giới thiệu chung; Đoạn 3 nói về cộng đồng; Đoạn 4 là kết luận. <br><button class="locate-btn" onclick="scrollToElement('s_p2_3')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCISE PART 3 -->
+    <div class="exercise-content" id="exercise3">
+      <h2 class="passage-title">✏️ BÀI TẬP: GAP FILLING 1 (MUSIC'S POWER)</h2>
+
+      <!-- Q1 -->
+      <div class="question-card" id="qCard_p3_1">
+        <div class="question-text">Question 1: Many people who (1) ______ know that it can uplift one's spirits...</div>
+        <div class="options-grid" id="q_p3_1_options">
+          <button class="option-btn" onclick="checkMCQ('p3_1', this, true)">A. listens to music regularly</button>
+          <button class="option-btn" onclick="checkMCQ('p3_1', this, false)">B. first heard their favorite song</button>
+          <button class="option-btn" onclick="checkMCQ('p3_1', this, false)">C. are listening to music now</button>
+          <button class="option-btn" onclick="checkMCQ('p3_1', this, false)">D. will listen to music tomorrow</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Nhiều người (1) ______ biết rằng nó có thể nâng cao tinh thần...</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Cần mệnh đề quan hệ chỉ thói quen chung ở hiện tại đơn -> "listens to music regularly".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Diễn tả thói quen thường xuyên nghe nhạc.</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> B (quá khứ lần đầu nghe), C (hiện tại tiếp diễn đang nghe), D (tương lai) không hợp ngữ cảnh nhận thức chung. <br><button class="locate-btn" onclick="scrollToElement('s_p3_2')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="qCard_p3_2">
+        <div class="question-text">Question 2: The songs (2) ______ in the past still inspire many today.</div>
+        <div class="options-grid" id="q_p3_2_options">
+          <button class="option-btn" onclick="checkMCQ('p3_2', this, false)">A) were playing a happy tune</button>
+          <button class="option-btn" onclick="checkMCQ('p3_2', this, true)">B) played a very happy tune</button>
+          <button class="option-btn" onclick="checkMCQ('p3_2', this, false)">C) will play a happy tune</button>
+          <button class="option-btn" onclick="checkMCQ('p3_2', this, false)">D) to play a happy tune</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Những bài hát (2) ______ trong quá khứ vẫn truyền cảm hứng cho nhiều người ngày nay.</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Cụm rút gọn mệnh đề quan hệ dạng quá khứ phân từ/thì quá khứ "played a very happy tune".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> B phù hợp thì quá khứ "in the past".</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A (quá khứ tiếp diễn), C (tương lai), D (to-V) không tạo thành cụm bổ nghĩa phù hợp. <br><button class="locate-btn" onclick="scrollToElement('s_p3_4')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="qCard_p3_3">
+        <div class="question-text">Question 3: (3) ______; people who enjoy music often share their favorite songs with friends...</div>
+        <div class="options-grid" id="q_p3_3_options">
+          <button class="option-btn" onclick="checkMCQ('p3_3', this, false)">A. Music is important for everyone</button>
+          <button class="option-btn" onclick="checkMCQ('p3_3', this, true)">B. Music can be enjoyed by all people</button>
+          <button class="option-btn" onclick="checkMCQ('p3_3', this, false)">C. Music has many different forms</button>
+          <button class="option-btn" onclick="checkMCQ('p3_3', this, false)">D. Music also helps in communications</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> (3) ______; những người thích nghe nhạc thường chia sẻ bài hát...</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Mệnh đề mở đầu vế giải thích mọi người có thể tận hưởng âm nhạc.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> "Music can be enjoyed by all people" nối tiếp mạch ý chia sẻ âm nhạc.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A, C, D không tạo sự liên kết tự nhiên đằng trước dấu chấm phẩy. <br><button class="locate-btn" onclick="scrollToElement('s_p3_6')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="qCard_p3_4">
+        <div class="question-text">Question 4: This convenience is great, (4) ______ some local music traditions are at risk...</div>
+        <div class="options-grid" id="q_p3_4_options">
+          <button class="option-btn" onclick="checkMCQ('p3_4', this, false)">A) or you must buy a ticket soon</button>
+          <button class="option-btn" onclick="checkMCQ('p3_4', this, false)">B) so we can listen to everything now</button>
+          <button class="option-btn" onclick="checkMCQ('p3_4', this, true)">C) but it can affect music diversity</button>
+          <button class="option-btn" onclick="checkMCQ('p3_4', this, false)">D) for everyone loves streaming music</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> Sự tiện lợi này thật tuyệt, (4) ______ một số truyền thống âm nhạc địa phương có nguy cơ...</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Thể hiện sự tương phản giữa lợi ích sự tiện lợi và nguy cơ ảnh hưởng sự đa dạng âm nhạc.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> "but it can affect music diversity" thể hiện sự nhượng bộ/tương phản.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> A, B, D không mang ý nghĩa tương phản tiêu cực với vế "This convenience is great". <br><button class="locate-btn" onclick="scrollToElement('s_p3_9')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="qCard_p3_5">
+        <div class="question-text">Question 5: ...traditional music from different cultures continues (5) ______ and preserved...</div>
+        <div class="options-grid" id="q_p3_5_options">
+          <button class="option-btn" onclick="checkMCQ('p3_5', this, true)">A) to be celebrated</button>
+          <button class="option-btn" onclick="checkMCQ('p3_5', this, false)">B) be celebrated</button>
+          <button class="option-btn" onclick="checkMCQ('p3_5', this, false)">C) being celebrated</button>
+          <button class="option-btn" onclick="checkMCQ('p3_5', this, false)">D) celebrated</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...âm nhạc truyền thống tiếp tục (5) ______ và tôn vinh..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ pháp:</strong> Cấu trúc: "continue + to be V3" (bị động). Vế sau có "and preserved" chia V3.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> "to be celebrated" đảm bảo cấu trúc bị động song song với "and preserved".</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> B thiếu 'to'; C, D sai cấu trúc bị động đi với 'continue'. <br><button class="locate-btn" onclick="scrollToElement('s_p3_10')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="qCard_p3_6">
+        <div class="question-text">Question 6: ...and preserved, (6) ______.</div>
+        <div class="options-grid" id="q_p3_6_options">
+          <button class="option-btn" onclick="checkMCQ('p3_6', this, false)">A) I remember the countless political arguments</button>
+          <button class="option-btn" onclick="checkMCQ('p3_6', this, true)">B) I remember the countless family gatherings</button>
+          <button class="option-btn" onclick="checkMCQ('p3_6', this, false)">C) I remember the countless boring school reports</button>
+          <button class="option-btn" onclick="checkMCQ('p3_6', this, false)">D) I remember the countless failed business ideas</button>
+        </div>
+        <div class="explanation-box" id="exp_p3_6">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...và được gìn giữ, (6) ______."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Âm nhạc truyền thống gắn liền với những buổi sum họp gia đình ("family gatherings").</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> "I remember the countless family gatherings" tạo nên cảm xúc đầm ấm gắn liền với âm nhạc truyền thống.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A (tranh luận chính trị), C (báo cáo trường tẻ nhạt), D (thất bại kinh doanh) không phù hợp không khí gia đình. <br><button class="locate-btn" onclick="scrollToElement('s_p3_10')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCISE PART 4 -->
+    <div class="exercise-content" id="exercise4">
+      <h2 class="passage-title">✏️ BÀI TẬP: GAP FILLING 2 (FAMILY HOME)</h2>
+
+      <!-- Q1 -->
+      <div class="question-card" id="qCard_p4_1">
+        <div class="question-text">Question 1: (1) ______; it is a sanctuary where love blooms...</div>
+        <div class="options-grid" id="q_p4_1_options">
+          <button class="option-btn" onclick="checkMCQ('p4_1', this, true)">A) The house is old, but it feels very safe</button>
+          <button class="option-btn" onclick="checkMCQ('p4_1', this, false)">B) The house is old, or it feels very safe</button>
+          <button class="option-btn" onclick="checkMCQ('p4_1', this, false)">C) The house is old, so it feels very safe</button>
+          <button class="option-btn" onclick="checkMCQ('p4_1', this, false)">D) The house is old, for it feels very safe</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "(1) ______; đó là một nơi ẩn nấp nơi tình yêu nở hoa..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> "The house is old, but it feels very safe" (Ngôi nhà tuy cũ nhưng mang lại cảm giác rất an toàn).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Dùng liên từ 'but' thể hiện sự tương phản giữa nhà cũ và cảm giác an toàn.</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> Or, So, For dùng sai quan hệ logic giữa 'nhà cũ' và 'an toàn'. <br><button class="locate-btn" onclick="scrollToElement('s_p4_1')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-card" id="qCard_p4_2">
+        <div class="question-text">Question 2: Having lived in our family house for over two decades, (2) ______.</div>
+        <div class="options-grid" id="q_p4_2_options">
+          <button class="option-btn" onclick="checkMCQ('p4_2', this, true)">A. my parents bought the property in 2002</button>
+          <button class="option-btn" onclick="checkMCQ('p4_2', this, false)">B. my parents were buying the property slowly</button>
+          <button class="option-btn" onclick="checkMCQ('p4_2', this, false)">C. my parents are buying the property next month</button>
+          <button class="option-btn" onclick="checkMCQ('p4_2', this, false)">D. my parents to buy the property</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Đã sống trong ngôi nhà hơn hai thập kỷ, (2) ______."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ pháp:</strong> Mệnh đề rút gọn dạng phân từ "Having lived...", chủ ngữ chính của mệnh đề sau phải là "my parents" và hành động mua nhà ở quá khứ đơn "bought the property in 2002".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> Đáp án A khớp thời gian quá khứ "bought the property in 2002" (hơn 2 thập kỷ trước 2026).</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> B (quá khứ tiếp diễn), C (tương lai), D (to-V không chia) sai thì. <br><button class="locate-btn" onclick="scrollToElement('s_p4_2')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-card" id="qCard_p4_3">
+        <div class="question-text">Question 3: The living room, (3) ______, serves as the heart of our home...</div>
+        <div class="options-grid" id="q_p4_3_options">
+          <button class="option-btn" onclick="checkMCQ('p4_3', this, false)">A) where my sister played loud music yesterday</button>
+          <button class="option-btn" onclick="checkMCQ('p4_3', this, true)">B) where my sister plays loud music every weekend</button>
+          <button class="option-btn" onclick="checkMCQ('p4_3', this, false)">C) where my sister was playing loud music when the phone rang</button>
+          <button class="option-btn" onclick="checkMCQ('p4_3', this, false)">D) where my sister will play loud music later</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Phòng khách, (3) ______, đóng vai trò là trái tim của ngôi nhà..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Mệnh đề quan hệ chỉ thói quen lặp đi lặp lại ở hiện tại "where my sister plays loud music every weekend".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> B thể hiện thói quen hiện tại lặp lại phù hợp với câu miêu tả chung về ngôi nhà.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A (quá khứ hôm qua), C (quá khứ tiếp diễn), D (tương lai) không diễn tả thói quen định kỳ. <br><button class="locate-btn" onclick="scrollToElement('s_p4_3')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-card" id="qCard_p4_4">
+        <div class="question-text">Question 4: Not only does this space provide comfort and warmth, (4) ______...</div>
+        <div class="options-grid" id="q_p4_4_options">
+          <button class="option-btn" onclick="checkMCQ('p4_4', this, false)">A) it also holds our deep financial history</button>
+          <button class="option-btn" onclick="checkMCQ('p4_4', this, true)">B) it also holds our strong sense of belonging</button>
+          <button class="option-btn" onclick="checkMCQ('p4_4', this, false)">C) it also holds our recent daily schedules</button>
+          <button class="option-btn" onclick="checkMCQ('p4_4', this, false)">D) it also holds our old school textbooks</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Không chỉ không gian này mang lại sự thoải mái ấm áp, (4) ______..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Cấu trúc "Not only... but it also..." đi với cảm xúc gia đình thiêng liêng ("strong sense of belonging" = cảm giác thuộc về nơi này).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> B thể hiện tình cảm gia đình gắn bó phù hợp nhất.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A (lịch sử tài chính), C (lịch trình), D (sách giáo khoa) quá tầm thường không hợp với từ "warmth". <br><button class="locate-btn" onclick="scrollToElement('s_p4_4')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-card" id="qCard_p4_5">
+        <div class="question-text">Question 5: While some people view their homes merely as places to rest, (5) ______...</div>
+        <div class="options-grid" id="q_p4_5_options">
+          <button class="option-btn" onclick="checkMCQ('p4_5', this, false)">A) we want to consider ours</button>
+          <button class="option-btn" onclick="checkMCQ('p4_5', this, true)">B) we continue to consider ours</button>
+          <button class="option-btn" onclick="checkMCQ('p4_5', this, false)">C) we should consider ours</button>
+          <button class="option-btn" onclick="checkMCQ('p4_5', this, false)">D) we must consider ours</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Trong khi một số người xem nhà chỉ là nơi nghỉ ngơi, (5) ______..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Diễn tả sự thật tiếp diễn "we continue to consider ours a place of comfort and joy".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> B mang nghĩa "chúng tôi tiếp tục coi nhà mình là..." hợp lý nhất.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> A (muốn), C (nên), D (phải) không thể hiện thái độ tự nhiên tiếp diễn như 'continue'. <br><button class="locate-btn" onclick="scrollToElement('s_p4_6')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-card" id="qCard_p4_6">
+        <div class="question-text">Question 6: Walking through each room, (6) ______ and shared experiences...</div>
+        <div class="options-grid" id="q_p4_6_options">
+          <button class="option-btn" onclick="checkMCQ('p4_6', this, false)">E) I remember the countless political arguments</button>
+          <button class="option-btn" onclick="checkMCQ('p4_6', this, true)">F) I remember the countless family gatherings</button>
+          <button class="option-btn" onclick="checkMCQ('p4_6', this, false)">G) I remember the countless boring school reports</button>
+          <button class="option-btn" onclick="checkMCQ('p4_6', this, false)">H) I remember the countless failed business ideas</button>
+        </div>
+        <div class="explanation-box" id="exp_p4_6">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Đi qua từng căn phòng, (6) ______ và những trải nghiệm chia sẻ..."</div>
+          <div class="exp-step"><strong>2. Phân tích ngữ cảnh:</strong> Nhớ về những buổi sum họp gia đình ("family gatherings").</div>
+          <div class="exp-step"><strong>3. Tại sao chọn F?</strong> F "family gatherings" thể hiện kỷ niệm ấm áp trong ngôi nhà.</div>
+          <div class="exp-step"><strong>4. Tại sao E, G, H sai?</strong> E (tranh cãi chính trị), G (báo cáo tẻ nhạt), H (thất bại kinh doanh) không phù hợp kỷ niệm gia đình. <br><button class="locate-btn" onclick="scrollToElement('s_p4_8')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXERCISE PART 5 -->
+    <div class="exercise-content" id="exercise5">
+      <h2 class="passage-title">✏️ BÀI TẬP: GAP FILLING 3 & 4 (LEAFLETS)</h2>
+
+      <!-- Passage 3 Questions -->
+      <h3 style="color: var(--primary-pink-dark); margin: 10px 0;">Passage 3: Community Project Benefits</h3>
+
+      <div class="question-card" id="qCard_p5_1_1">
+        <div class="question-text">1. ...extends far (1) ______ the park boundaries.</div>
+        <div class="options-grid" id="q_p5_1_1_options">
+          <button class="option-btn" onclick="checkMCQ('p5_1_1', this, false)">A) to</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_1', this, true)">B) beyond</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_1', this, false)">C) in</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_1', this, false)">D) on</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_1_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...mở rộng vươn xa (1) ______ ranh giới của công viên."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Cụm "extend far beyond" = vươn xa vượt ngoài ranh giới.</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> "beyond" nghĩa là vượt ra ngoài ranh giới.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> To, in, on không đi với 'extend far' mang nghĩa vượt ra ngoài ranh giới. <br><button class="locate-btn" onclick="scrollToElement('s_p5_1_2')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_1_2">
+        <div class="question-text">2. These efforts help (2) ______ a strong sense of pride...</div>
+        <div class="options-grid" id="q_p5_1_2_options">
+          <button class="option-btn" onclick="checkMCQ('p5_1_2', this, false)">A) take</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_2', this, false)">B) give</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_2', this, true)">C) foster</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_2', this, false)">D) cut</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_1_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Những nỗ lực này giúp (2) ______ niềm tự hào mạnh mẽ..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Collocation "foster a sense of pride" (nuôi dưỡng/vun đắp lòng tự hào).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> Foster = nuôi dưỡng, vun đắp.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Take, give, cut không ghép thành cụm từ tự nhiên với 'a sense of pride'. <br><button class="locate-btn" onclick="scrollToElement('s_p5_1_4')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_1_3">
+        <div class="question-text">3. ...looks wonderful, (3) ______ it quickly became a favorite spot...</div>
+        <div class="options-grid" id="q_p5_1_3_options">
+          <button class="option-btn" onclick="checkMCQ('p5_1_3', this, false)">A) but</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_3', this, false)">B) or</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_3', this, true)">C) so</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_3', this, false)">D) yet</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_1_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...trông rất tuyệt, (3) ______ nó nhanh chóng trở thành điểm đến yêu thích..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Liên từ chỉ nguyên nhân - kết quả "so" (vì vậy).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> "So" nối vế nguyên nhân (sân chơi tuyệt đẹp) và kết quả (trở thành điểm đến yêu thích).</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> But, Or, Yet dùng sai quan hệ ý nghĩa giữa 2 vế. <br><button class="locate-btn" onclick="scrollToElement('s_p5_1_5')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_1_4">
+        <div class="question-text">4. ...is a very (4) ______ experience for everyone involved.</div>
+        <div class="options-grid" id="q_p5_1_4_options">
+          <button class="option-btn" onclick="checkMCQ('p5_1_4', this, false)">A) motivated</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_4', this, true)">B) motivating</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_4', this, false)">C) motivation</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_4', this, false)">D) motivate</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_1_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...là một trải nghiệm rất (4) ______ đối với mọi người tham gia."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Đứng trước danh từ 'experience' cần một tính từ V-ing miêu tả tính chất của sự vật/trải nghiệm -> "motivating".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn B?</strong> "Motivating experience" = trải nghiệm truyền động lực/thúc đẩy.</div>
+          <div class="exp-step"><strong>4. Tại sao A, C, D sai?</strong> Motivated (tính từ chỉ cảm xúc con người); Motivation (danh từ); Motivate (động từ). <br><button class="locate-btn" onclick="scrollToElement('s_p5_1_6')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_1_5">
+        <div class="question-text">5. ...your (5) ______ is vital for creating a healthier...</div>
+        <div class="options-grid" id="q_p5_1_5_options">
+          <button class="option-btn" onclick="checkMCQ('p5_1_5', this, false)">A) participative</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_5', this, false)">B) participate</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_5', this, true)">C) participation</button>
+          <button class="option-btn" onclick="checkMCQ('p5_1_5', this, false)">D) participant</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_1_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...sự (5) ______ của bạn là thiết yếu để tạo ra..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Đứng sau tính từ sở hữu 'your' cần một danh từ chỉ hành động -> "participation".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> "Your participation" = sự tham gia của bạn.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Participative (tính từ); Participate (động từ); Participant (danh từ chỉ người tham gia). <br><button class="locate-btn" onclick="scrollToElement('s_p5_1_7')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <!-- Passage 4 Questions -->
+      <h3 style="color: var(--primary-pink-dark); margin: 20px 0 10px 0;">Passage 4: Environment Conservation</h3>
+
+      <div class="question-card" id="qCard_p5_2_1">
+        <div class="question-text">1. Every time we throw old items (1) ______ the recycling bin...</div>
+        <div class="options-grid" id="q_p5_2_1_options">
+          <button class="option-btn" onclick="checkMCQ('p5_2_1', this, false)">A) over</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_1', this, false)">B) to</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_1', this, true)">C) into</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_1', this, false)">D) out</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_2_1">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Mỗi khi chúng ta vứt đồ cũ (1) ______ thùng tái chế..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Cụm "throw something into somewhere" (vứt cái gì vào trong cái gì).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> Into = vào trong thùng.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Over, To, Out không đi với 'throw... the recycling bin' chỉ hành động bỏ rác vào thùng. <br><button class="locate-btn" onclick="scrollToElement('s_p5_2_3')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_2_2">
+        <div class="question-text">2. We should also try to (2) ______ the amount of plastic...</div>
+        <div class="options-grid" id="q_p5_2_2_options">
+          <button class="option-btn" onclick="checkMCQ('p5_2_2', this, false)">A) take</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_2', this, false)">B) increase</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_2', this, true)">C) reduce</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_2', this, false)">D) sell</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_2_2">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "Chúng ta cũng nên cố gắng (2) ______ lượng nhựa..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Hành động bảo vệ môi trường "reduce the amount of plastic" (cắt giảm lượng nhựa).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> Reduce = cắt giảm. Vế sau nhắc lại "Using less plastic".</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Increase (tăng lên) ngược nghĩa; Take và Sell không hợp logic bảo vệ môi trường. <br><button class="locate-btn" onclick="scrollToElement('s_p5_2_4')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_2_3">
+        <div class="question-text">3. ...good for the ocean, (3) ______ it protects the animals...</div>
+        <div class="options-grid" id="q_p5_2_3_options">
+          <button class="option-btn" onclick="checkMCQ('p5_2_3', this, false)">A) but</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_3', this, false)">B) or</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_3', this, true)">C) and</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_3', this, false)">D) so</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_2_3">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...tốt cho đại dương, (3) ______ nó bảo vệ động vật..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Liên từ nối hai vế song song bổ sung lợi ích "and" (và).</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> And nối hai tác động tích cực của việc dùng ít nhựa.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> But, Or, So không diễn tả đúng mối quan hệ bổ sung thông tin cùng chiều. <br><button class="locate-btn" onclick="scrollToElement('s_p5_2_5')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_2_4">
+        <div class="question-text">4. ...is a very (4) ______ feeling for many people.</div>
+        <div class="options-grid" id="q_p5_2_4_options">
+          <button class="option-btn" onclick="checkMCQ('p5_2_4', this, true)">A) hopeful</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_4', this, false)">B) hoped</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_4', this, false)">C) hope</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_4', this, false)">D) hopefully</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_2_4">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...là một cảm giác rất (4) ______ đối với nhiều người."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Đứng trước danh từ 'feeling' cần một tính từ -> "hopeful".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn A?</strong> "Hopeful feeling" = cảm giác tràn đầy hy vọng.</div>
+          <div class="exp-step"><strong>4. Tại sao B, C, D sai?</strong> Hoped (động từ quá khứ); Hope (danh từ/động từ); Hopefully (trạng từ). <br><button class="locate-btn" onclick="scrollToElement('s_p5_2_6')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+      <div class="question-card" id="qCard_p5_2_5">
+        <div class="question-text">5. ...the (5) ______ of waste in our town will decrease...</div>
+        <div class="options-grid" id="q_p5_2_5_options">
+          <button class="option-btn" onclick="checkMCQ('p5_2_5', this, false)">A) polluter</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_5', this, false)">B) polluting</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_5', this, true)">C) pollution</button>
+          <button class="option-btn" onclick="checkMCQ('p5_2_5', this, false)">D) polluted</button>
+        </div>
+        <div class="explanation-box" id="exp_p5_2_5">
+          <div class="exp-step"><strong>1. Dịch câu hỏi:</strong> "...sự (5) ______ rác thải ở thị trấn chúng ta sẽ giảm..."</div>
+          <div class="exp-step"><strong>2. Phân tích:</strong> Đứng giữa 'the' và 'of' cần một danh từ trừu tượng -> "pollution".</div>
+          <div class="exp-step"><strong>3. Tại sao chọn C?</strong> "The pollution of waste" = sự ô nhiễm rác thải.</div>
+          <div class="exp-step"><strong>4. Tại sao A, B, D sai?</strong> Polluter (danh từ chỉ người gây ô nhiễm); Polluting (V-ing); Polluted (tính từ). <br><button class="locate-btn" onclick="scrollToElement('s_p5_2_7')">🖱️ Dẫn chứng đoạn văn</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Submit Section -->
+    <div class="submit-container">
+      <button class="btn-submit" onclick="submitExam()">NỘP BÀI TẬP 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kết quả -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-card">
+    <h2 style="font-size: 1.8rem; color: var(--primary-pink-dark); margin-bottom: 10px;">🎉 KẾT QUẢ BÀI THI</h2>
+    <p style="font-size: 1.2rem; font-weight: 800; margin-bottom: 15px;" id="scoreText">Bạn đạt: 0 câu đúng</p>
+    <div id="feedbackText" style="font-size: 0.95rem; color: #4B5563; margin-bottom: 20px; font-weight: 700; line-height: 1.5;"></div>
+    <button class="btn-submit" onclick="closeModal()">ĐÓNG & XEM LẠI</button>
+  </div>
+</div>
+
+<script>
+  function switchPassage(passageNum) {
+    document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+      if (index + 1 === passageNum) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    document.querySelectorAll('.passage-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(`passage${passageNum}`).classList.add('active');
+
+    document.querySelectorAll('.exercise-content').forEach(el => el.classList.remove('active'));
+    document.getElementById(`exercise${passageNum}`).classList.add('active');
+  }
+
+  // Web Audio API
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  
+  function playSound(type) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(130.81, audioCtx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.4);
+    }
+  }
+
+  // Timer Variables
+  let timeLeft = 1200; 
+  let timerInterval = null;
+  let isRunning = false;
+  let answeredQuestions = new Set();
+  let score = 0;
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    document.getElementById('timerDisplay').innerText = 
+      `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('timerToggleBtn');
+    if (!isRunning) {
+      isRunning = true;
+      btn.innerText = "TẠM DƯNG";
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          alert("Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+          disableInputs();
+        }
+      }, 1000);
+    } else {
+      isRunning = false;
+      btn.innerText = "TIẾP TỤC";
+      clearInterval(timerInterval);
+    }
+  }
+
+  function disableInputs() {
+    document.querySelectorAll('button.option-btn').forEach(el => el.disabled = true);
+  }
+
+  function updateProgress() {
+    const totalCards = document.querySelectorAll('.question-card').length;
+    const percentage = (answeredQuestions.size / totalCards) * 100;
+    document.getElementById('progressBar').style.width = `${percentage}%`;
+  }
+
+  function toggleTranslation(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function checkMCQ(qId, btn, isCorrect) {
+    if (answeredQuestions.has(qId)) return;
+
+    const container = document.getElementById(`q_${qId}_options`);
+    const exp = document.getElementById(`exp_${qId}`);
+    const buttons = container.querySelectorAll('.option-btn');
+    
+    buttons.forEach(b => b.disabled = true);
+
+    if (isCorrect) {
+      btn.classList.add('correct');
+      playSound('correct');
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.8 } });
+      score++;
+    } else {
+      btn.classList.add('wrong');
+      playSound('wrong');
+      buttons.forEach(b => {
+        if(b.getAttribute('onclick').includes('true')) b.classList.add('correct');
+      });
+    }
+
+    if(exp) exp.style.display = "block";
+    answeredQuestions.add(qId);
+    updateProgress();
+  }
+
+  function scrollToElement(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('target-highlight');
+      setTimeout(() => el.classList.remove('target-highlight'), 2000);
+    }
+  }
+
+  document.addEventListener('mouseup', function() {
+    const selection = window.getSelection();
+    if (!selection.isCollapsed) {
+      const range = selection.getRangeAt(0);
+      const span = document.createElement('span');
+      span.className = 'highlighted';
+      range.surroundContents(span);
+      selection.removeAllRanges();
+    }
+  });
+
+  function submitExam() {
+    clearInterval(timerInterval);
+    const modal = document.getElementById('resultModal');
+    const scoreText = document.getElementById('scoreText');
+    const feedbackText = document.getElementById('feedbackText');
+    
+    const totalAnswered = answeredQuestions.size || 1;
+    const percentage = Math.round((score / totalAnswered) * 100);
+    scoreText.innerText = `Bạn đạt: ${score}/${totalAnswered} câu đã làm (${percentage}%)`;
+
+    if (percentage < 50) {
+      feedbackText.innerText = "❤️ Ms Lê Hằng: Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+    } else if (percentage >= 50 && percentage <= 80) {
+      feedbackText.innerText = "👏 Ms Lê Hằng: Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!";
+    } else if (percentage >= 90) {
+      feedbackText.innerText = "🌟 Ms Lê Hằng: Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha!";
+      confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+    } else {
+      feedbackText.innerText = "👍 Con làm khá tốt! Hãy xem kỹ lại các câu sai ở phần giải thích nhé!";
+    }
+
+    modal.style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById('resultModal').style.display = "none";
+  }
+</script>
+</body>
+</html>
